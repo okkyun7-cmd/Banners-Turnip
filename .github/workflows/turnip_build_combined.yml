@@ -116,7 +116,7 @@ jobs:
       - name: Upload release info
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: release-info
           path: release-info/
 
@@ -258,7 +258,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: symbols-${{ matrix.variant }}
           path: symbols-out/symbols-*.tsv.gz
           if-no-files-found: ignore
@@ -266,7 +266,7 @@ jobs:
       - name: Upload driver ZIP
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: turnip-${{ matrix.variant }}
           path: turnip_workdir/${{ steps.names.outputs.zip }}
           if-no-files-found: error
@@ -274,7 +274,7 @@ jobs:
       - name: Upload verification report
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: report-android-${{ matrix.variant }}
           path: report-android-*.json
           if-no-files-found: error
@@ -356,7 +356,7 @@ jobs:
       - name: Upload Wayland driver ZIP
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: turnip-wayland-${{ matrix.variant }}
           path: wayland_workdir/${{ steps.names.outputs.zip }}
           if-no-files-found: error
@@ -364,7 +364,7 @@ jobs:
       - name: Upload verification report
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: report-wayland-${{ matrix.variant }}
           path: report-wayland-*.json
           if-no-files-found: error
@@ -373,7 +373,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: wayland-failed-${{ matrix.variant }}
           path: |
             wayland_workdir/mesa/build-wayland/meson-logs/meson-log.txt
@@ -461,7 +461,7 @@ jobs:
       - name: Upload Linux driver ZIP
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: turnip-linux-${{ matrix.variant }}
           path: linux_workdir/${{ steps.names.outputs.zip }}
           if-no-files-found: error
@@ -469,7 +469,7 @@ jobs:
       - name: Upload verification report
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: report-linux-${{ matrix.variant }}
           path: report-linux-*.json
           if-no-files-found: error
@@ -478,7 +478,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: linux-failed-${{ matrix.variant }}
           path: |
             linux_workdir/mesa/build-linux/meson-logs/meson-log.txt
@@ -550,7 +550,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          retention-days: 7
+          retention-days: 3
           name: release-body
           path: |
             release_body.md

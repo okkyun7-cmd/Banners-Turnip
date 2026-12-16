@@ -108,12 +108,14 @@ jobs:
         with:
           name: release-info
           path: release-info/
+          retention-days: 3
 
       - name: Upload driver ZIP
         uses: actions/upload-artifact@v4
         with:
           name: turnip-perf
           path: turnip_workdir/Banners-Turnip-Perf-*.zip
+          retention-days: 3
 
   release:
     runs-on: ubuntu-latest

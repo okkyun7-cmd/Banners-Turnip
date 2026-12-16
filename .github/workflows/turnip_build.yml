@@ -104,6 +104,7 @@ jobs:
         with:
           name: Turnip-${{ steps.info.outputs.tag }}
           path: turnip_workdir/*.zip
+          retention-days: 3
 
       - name: Release
         uses: softprops/action-gh-release@v2

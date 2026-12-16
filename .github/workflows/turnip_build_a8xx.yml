@@ -142,6 +142,7 @@ jobs:
         with:
           name: Turnip-${{ matrix.variant }}-${{ steps.info.outputs.tag }}
           path: turnip_workdir/${{ steps.info.outputs.zip_name }}
+          retention-days: 3
 
       - name: Release
         uses: softprops/action-gh-release@v2
